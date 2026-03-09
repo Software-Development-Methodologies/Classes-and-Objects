@@ -20,7 +20,7 @@
 </p>
 
 <h1 align="center" style="letter-spacing: 1px;">
-  Classes and Objects
+  Classes and Inheritance
 </h1>
 
 <p align="center">
@@ -74,4 +74,111 @@
 
 # INSTALL
 
-## Classes and Objects
+## Classes and Inheritance
+
+This guide explains how to set up, build, and run the project on your local machine.
+
+---
+
+## 1. Prerequisites
+
+Before running the project, ensure the following tools are installed:
+
+- **Java Development Kit (JDK)**  
+  Version **8 or higher** is recommended.
+
+- **Text Editor or IDE**
+  - Text editors: Notepad++, VS Code, Sublime Text  
+  - IDEs: IntelliJ IDEA, Eclipse, NetBeans
+
+- **Terminal / Command Prompt**
+  Used to compile and run Java programs.
+
+---
+
+## 2. Setup & Installation
+
+### 2.1 Project Structure
+
+Organize the project files inside a single directory.  
+The project should contain at least the following Java files:
+
+```bash
+Vehicle.java
+Car.java
+Plane.java
+Main.java
+```
+
+**Description**
+
+| File | Purpose |
+|-----|-----|
+| `Vehicle.java` | Base class containing shared vehicle attributes |
+| `Car.java` | Derived class representing cars |
+| `Plane.java` | Derived class representing planes |
+| `Main.java` | Entry point of the program containing `main()` |
+
+---
+
+## 3. Implementation Checklist
+
+Verify that the classes follow the required specifications.
+
+### 3.1 Vehicle Class
+Must include the following attributes:
+
+- `make`
+- `model`
+- `year`
+- `weight`
+- `needsMaintenance` *(default: false)*
+- `tripsSinceMaintenance` *(default: 0)*
+
+### 3.2 Car Class
+
+Additional attributes:
+
+- `isDriving`
+- `horsepower`
+
+Required behavior:
+
+- `drive()` → starts driving  
+- `stop()` → stops driving and **increments `tripsSinceMaintenance`**
+
+### 3.3 Plane Class
+
+Additional attributes:
+
+- `isFlying`
+- `wingspan`
+
+Required behavior:
+
+- `fly()` → **must be rejected** if `needsMaintenance` is `true`
+- `land()` → stops flying and increments `tripsSinceMaintenance`
+
+**Maintenance Logic**
+
+- **Cars:** require maintenance after **100 trips**
+- **Planes:** require maintenance after **80 trips**
+
+---
+
+## 4. Compilation
+
+Open a terminal inside the project directory and run:
+
+```bash
+javac *.java
+```
+This compiles all Java source files.
+
+---
+
+## 5. Execution
+Run the program using:
+```java
+java Main
+```
